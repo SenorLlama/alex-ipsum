@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Ipsum - Lorem Ipsum Generator by Alex Henderson</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&family=Caveat:wght@700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      color: #e8e8e8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(220, 50, 50, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(200, 160, 60, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(220, 50, 50, 0.05) 0%, transparent 50%);
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+
+    .subtitle {
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      color: #c83232;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 0%, #c83232 50%, #d4a840 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      color: #888;
+      max-width: 520px;
+      margin: 0 auto 12px;
+      line-height: 1.6;
+    }
+
+    .tagline em {
+      color: #c83232;
+      font-style: normal;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(200, 50, 50, 0.15);
+      border: 1px solid rgba(200, 50, 50, 0.3);
+      color: #e85555;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    /* ============ MEME CARDS SECTION ============ */
+    .meme-section {
+      margin: 30px auto 40px;
+    }
+
+    .meme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .meme-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(200, 50, 50, 0.25);
+      background: #0a0a0a;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .meme-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(200, 50, 50, 0.5);
+    }
+
+    /* Image meme cards */
+    .meme-card.has-image .meme-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Text-only meme cards (styled like reaction image memes) */
+    .meme-card .meme-top {
+      background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+      padding: 20px 18px 14px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #999;
+      font-style: italic;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .meme-card .meme-top .scene-label {
+      display: block;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #555;
+      margin-bottom: 6px;
+      font-style: normal;
+    }
+
+    .meme-card .meme-bottom {
+      padding: 14px 18px;
+      background: #0a0a0a;
+    }
+
+    .meme-card .meme-quote {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: #e85555;
+      line-height: 1.35;
+    }
+
+    .meme-card .meme-quote:not(:last-child) {
+      margin-bottom: 6px;
+    }
+
+    .meme-card .meme-context {
+      font-size: 0.7rem;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Special card for the GIF */
+    .meme-card.gif-card .meme-img {
+      height: 180px;
+    }
+
+    /* Wide card */
+    .meme-card.wide {
+      grid-column: span 2;
+    }
+
+    .meme-card.wide .meme-top {
+      min-height: 60px;
+    }
+
+    /* Crypto ticker style card */
+    .crypto-ticker {
+      background: #0d1117;
+      border: 1px solid rgba(50, 200, 50, 0.2);
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow-x: auto;
+      font-family: 'Inter', monospace;
+      font-size: 0.8rem;
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .ticker-symbol {
+      color: #d4a840;
+      font-weight: 700;
+    }
+
+    .ticker-name {
+      color: #666;
+    }
+
+    .ticker-price {
+      color: #4ade80;
+    }
+
+    .ticker-change {
+      color: #ef4444;
+      font-size: 0.7rem;
+    }
+
+    .ticker-change.up {
+      color: #4ade80;
+    }
+
+    .ticker-divider {
+      color: #333;
+    }
+
+    /* Soccer formation card */
+    .formation-card {
+      background: linear-gradient(135deg, #0a2e1a, #0d1a0f);
+      border: 1px solid rgba(50, 200, 50, 0.15);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .formation-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #4a7a5a;
+      margin-bottom: 6px;
+    }
+
+    .formation-text {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: #7aba8a;
+      line-height: 1.5;
+    }
+
+    /* ============ CONTROLS ============ */
+    .controls {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: end;
+    }
+
+    .control-group {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .control-group select,
+    .control-group input[type="range"] {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: #e8e8e8;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .control-group select option {
+      background: #1a1a1a;
+    }
+
+    .range-value {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #c83232;
+      margin-top: 4px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+      outline: none;
+      border: none !important;
+      padding: 0 !important;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      background: #c83232;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid #0a0a0a;
+    }
+
+    .btn-generate {
+      padding: 12px 32px;
+      background: linear-gradient(135deg, #c83232, #a02020);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      align-self: end;
+    }
+
+    .btn-generate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(200, 50, 50, 0.3);
+    }
+
+    .btn-generate:active {
+      transform: translateY(0);
+    }
+
+    /* ============ OUTPUT ============ */
+    .output { position: relative; }
+
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .output-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #ccc;
+    }
+
+    .btn-copy {
+      padding: 8px 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #aaa;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-copy:hover {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    .btn-copy.copied {
+      background: rgba(200, 50, 50, 0.2);
+      color: #e85555;
+      border-color: rgba(200, 50, 50, 0.3);
+    }
+
+    #output-text {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 32px;
+      line-height: 1.85;
+      font-size: 1.02rem;
+      color: #ccc;
+      min-height: 200px;
+      transition: all 0.3s;
+    }
+
+    #output-text p { margin-bottom: 20px; }
+    #output-text p:last-child { margin-bottom: 0; }
+
+    .highlight {
+      color: #e85555;
+      font-weight: 500;
+    }
+
+    .filler {
+      color: #777;
+      font-style: italic;
+    }
+
+    /* Quote callout */
+    .quote-callout {
+      border-left: 3px solid #c83232;
+      padding: 16px 20px;
+      margin: 24px 0;
+      background: rgba(200, 50, 50, 0.05);
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: #bbb;
+    }
+
+    .quote-callout .attribution {
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 0.8rem;
+      color: #c83232;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 50px 20px 30px;
+      color: #555;
+      font-size: 0.8rem;
+    }
+
+    footer a { color: #c83232; text-decoration: none; }
+
+    .footer-quote {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #output-text p {
+      animation: fadeIn 0.4s ease both;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-scroll {
+      display: flex;
+      gap: 20px;
+      animation: scroll 20s linear infinite;
+    }
+
+    @media (max-width: 600px) {
+      .controls { padding: 20px; gap: 16px; }
+      #output-text { padding: 20px; }
+      .meme-grid { grid-template-columns: 1fr; }
+      .meme-card.wide { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="subtitle">A Lorem Ipsum Generator for the Delusional Era</div>
+      <h1>Alex Ipsum</h1>
+      <p class="tagline">
+        Generate placeholder text in the style of <em>Love Is Blind</em> Season 10's
+        most polarizing contestant. Every paragraph is a <em>safehouse</em> of nonsense.
+      </p>
+      <div class="header-badge">⚽ Athlete · 📈 Day Trader · 🐟 Fisherman · 🎰 Casino Dealer</div>
+    </header>
+
+    <!-- Crypto Ticker -->
+    <div class="crypto-ticker">
+      <div style="overflow: hidden; width: 100%;">
+        <div class="ticker-scroll">
+          <div class="ticker-item"><span class="ticker-symbol">$ALEX</span><span class="ticker-price">$999,999</span><span class="ticker-change up">▲ ∞%</span></div>
+          <span class="ticker-divider">|</span>
+          <div class="ticker-item"><span class="ticker-symbol">$SAFEHOUSE</span><span class="ticker-price">$4.2M</span><span class="ticker-change up">▲ 420%</span></div>
+          <span class="ticker-divider">|</span>
+          <div class="ticker-item"><span class="ticker-symbol">$DELUSION</span><span class="ticker-price">$69.00</span><span class="ticker-change up">▲ 1000%</span></div>
+          <span class="ticker-divider">|</span>
+          <div class="ticker-item"><span class="ticker-symbol">$PODS</span><span class="ticker-price">$0.01</span><span class="ticker-change">▼ 99%</span></div>
+          <span class="ticker-divider">|</span>
+          <div class="ticker-item"><span class="ticker-symbol">$BECKHAM</span><span class="ticker-name">"not even good"</span><span class="ticker-change">▼ 100%</span></div>
+          <span class="ticker-divider">|</span>
+          <div class="ticker-item"><span class="ticker-symbol">$ALEX</span><span class="ticker-price">$999,999</span><span class="ticker-change up">▲ ∞%</span></div>
+          <span class="ticker-divider">|</span>
+          <div class="ticker-item"><span class="ticker-symbol">$SAFEHOUSE</span><span class="ticker-price">$4.2M</span><span class="ticker-change up">▲ 420%</span></div>
+          <span class="ticker-divider">|</span>
+          <div class="ticker-item"><span class="ticker-symbol">$DELUSION</span><span class="ticker-price">$69.00</span><span class="ticker-change up">▲ 1000%</span></div>
+          <span class="ticker-divider">|</span>
+          <div class="ticker-item"><span class="ticker-symbol">$PODS</span><span class="ticker-price">$0.01</span><span class="ticker-change">▼ 99%</span></div>
+          <span class="ticker-divider">|</span>
+          <div class="ticker-item"><span class="ticker-symbol">$BECKHAM</span><span class="ticker-name">"not even good"</span><span class="ticker-change">▼ 100%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Meme Cards Section -->
+    <div class="meme-section">
+      <div class="meme-grid">
+
+        <!-- Alex headshot - crypto quote -->
+        <div class="meme-card has-image">
+          <img class="meme-img" src="https://media1.tenor.com/m/7hd9PJOmsy8AAAAC/oh-alex-henderson.gif" alt="Alex Henderson Love is Blind" onerror="this.style.display='none'">
+          <div class="meme-bottom">
+            <div class="meme-quote">"I follow all of the finance stuff"</div>
+            <div class="meme-context">When asked what crypto he owns · Couldn't name one</div>
+          </div>
+        </div>
+
+        <!-- Dubai / New Zealand card with show screenshot -->
+        <div class="meme-card has-image">
+          <img class="meme-img" src="https://s.yimg.com/ny/api/res/1.2/6BJPlgk4ZOmmyxmOQ9DAkA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTU0MDtjZj13ZWJw/https://media.zenfs.com/en/palm_beach_post_natl_articles_437/f987e573672c4b974aa3fee492b5ea52" alt="Alex Henderson on Love is Blind" onerror="this.style.display='none'">
+          <div class="meme-bottom">
+            <div class="meme-quote">"I want a safehouse in Dubai... or New Zealand... basically every country"</div>
+            <div class="meme-context">Said like someone who has been to none of these places</div>
+          </div>
+        </div>
+
+        <!-- Crypto card with article image -->
+        <div class="meme-card has-image">
+          <img class="meme-img" src="https://eu-images.contentstack.com/v3/assets/bltff034d9aecf7bf1a/bltec44dd342774b721/69b14408f20f4c24fde5b842/alex-love-is-blind.jpg" alt="Alex Love is Blind fact check" onerror="this.style.display='none'">
+          <div class="meme-bottom">
+            <div class="meme-quote">"The crypto, the stocks, the whole thing"</div>
+          </div>
+        </div>
+
+        <!-- Beckham soccer card with Alex/Ashley together -->
+        <div class="meme-card has-image">
+          <img class="meme-img" src="https://media1.tenor.com/m/Lxmz7rjTGb4AAAAC/lol-nick-lachey.gif" alt="Nick and Vanessa Lachey laughing Love is Blind" onerror="this.style.display='none'">
+          <div class="meme-bottom">
+            <div class="meme-quote">"David Beckham is, like, not even that good"</div>
+            <div class="meme-context">He rode the bench · Beckham has 17 major trophies</div>
+          </div>
+        </div>
+
+        <!-- Ashley's dad confrontation -->
+        <div class="meme-card has-image">
+          <img class="meme-img" src="https://media-cldnry.s-nbcnews.com/image/upload/t_fit-760w,f_auto,q_auto:best/rockcms/2026-02/alex-ashley-love-is-blind-en-021826-ba45f2.jpg" alt="Alex and Ashley Love is Blind" onerror="this.style.display='none'">
+          <div class="meme-bottom">
+            <div class="meme-quote">"Ages are, like, new to me"</div>
+          </div>
+        </div>
+
+        <!-- Hinge profile card -->
+        <div class="meme-card has-image">
+          <img class="meme-img" src="https://cdn.thetab.com/wp-content/uploads/2026/03/09161709/Kierans-Picasso-level-featured-images-5-1.png" alt="Alex Henderson Hinge profile leaked" onerror="this.style.display='none'">
+          <div class="meme-bottom">
+            <div class="meme-quote">His Hinge profile got leaked</div>
+            <div class="meme-context">Fish photo · Joe Rogan fan · The abs · Red flags everywhere</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Soccer Formation Banner -->
+      <div class="formation-card">
+        <div class="formation-label">⚽ Alex Henderson's Life Formation (4-3-3)</div>
+        <div class="formation-text">
+          🧤 Safehouse Keeper<br>
+          🔒 Dubai &nbsp;&nbsp; 🔒 New Zealand &nbsp;&nbsp; 🔒 Trust Fund &nbsp;&nbsp; 🔒 Generational Wealth<br>
+          🎯 Day Trading &nbsp;&nbsp; 🎯 Finance Stuff &nbsp;&nbsp; 🎯 Crypto (can't name any)<br>
+          ⚡ Hinge Abs &nbsp;&nbsp; ⚡ Professional Athlete™ &nbsp;&nbsp; ⚡ Casino Dealing
+        </div>
+      </div>
+
+      <!-- Water bottle callout -->
+      <div class="quote-callout">
+        "The water bottle is a microcosm. This is a symptom of the actual issue."
+        <div class="attribution">— Alex Henderson, on a literal water bottle</div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="control-group">
+        <label>Paragraphs</label>
+        <input type="range" id="paragraphCount" min="1" max="10" value="3">
+        <div class="range-value" id="rangeDisplay">3</div>
+      </div>
+      <div class="control-group">
+        <label>Delusion Level</label>
+        <select id="delusionLevel">
+          <option value="mild">Mild - Pods Era</option>
+          <option value="medium" selected>Medium - Mexico Trip</option>
+          <option value="unhinged">Unhinged - Meeting The Parents</option>
+          <option value="maximum">Maximum - Reunion Special</option>
+        </select>
+      </div>
+      <button class="btn-generate" id="generateBtn">Generate Ipsum ⚽</button>
+    </div>
+
+    <!-- Output -->
+    <div class="output">
+      <div class="output-header">
+        <h2>Your Alex Ipsum</h2>
+        <button class="btn-copy" id="copyBtn">Copy Text</button>
+      </div>
+      <div id="output-text">
+        <p style="color:#666; text-align:center; padding: 40px 0;">
+          Hit <strong style="color:#c83232;">Generate</strong> to fill this space with the wisdom of a man who "follows all the finance stuff" but can't name a cryptocurrency. ⚽📈🏠
+        </p>
+      </div>
+    </div>
+
+    <div class="quote-callout" style="margin-top: 24px;">
+      "It's like in soccer when you're down 2-0 and you have to make a tactical substitution... that's what this conversation is."
+      <div class="attribution">— Alex Henderson, on literally any disagreement</div>
+    </div>
+
+    <footer>
+      <div class="footer-quote">"I follow all of the finance stuff." — Alex, a financial expert</div>
+      <p>Built for entertainment purposes only. Not affiliated with Netflix or Love Is Blind.<br>
+      Inspired by the absolutely unreal things that come out of this man's mouth.<br>
+      <span style="color:#444; font-size:0.7rem;">$SAFEHOUSE coin coming Q4 2026 (not financial advice) (he wouldn't know anyway)</span></p>
+    </footer>
+  </div>
+
+<script>
+// ============================================================
+// ALEX IPSUM GENERATOR — NOW WITH MORE CRYPTO AND SOCCER
+// ============================================================
+
+const FILLERS = [
+  "you know,", "like,", "at the end of the day,", "honestly,",
+  "and here's the thing,", "I mean,", "look,", "the reality is,",
+  "to be fair,", "it's funny because,", "and I'll be real with you,",
+  "that's the thing though,", "I'm not gonna lie,", "truthfully,",
+  "if I'm being honest,", "right,", "so basically,", "it's like,",
+  "what people don't understand is,", "and I say this with all due respect,",
+  "at the core of it,", "fundamentally,", "here's what I'll say,",
+  "and this is key,", "it's like in soccer when,", "from a financial perspective,",
+  "and I've studied this,", "as someone who follows the markets,",
+];
+
+const OPENERS = [
+  // Soccer / Sports
+  "The thing about my soccer career is",
+  "What people don't realize about my soccer career is",
+  "When I was getting drafted into the MLS",
+  "David Beckham, and I say this respectfully, is",
+  "When you've played at the level I've played at",
+  "As someone who's been a professional athlete",
+  "Tim Howard, and I've met the guy personally,",
+  "In my experience as a former professional",
+  "My college career at Wake Forest was",
+  "When I think about my legacy in soccer",
+  "It's like in soccer when you're down by two goals —",
+  "Think of it like a 4-3-3 formation —",
+  "This is like when a striker misses an open goal —",
+  "You wouldn't bench Ronaldo in the Champions League final, and similarly",
+  "As someone who trained with MLS-level talent",
+  "The offside rule actually applies to relationships too because",
+  "In soccer you have to read the game three plays ahead and that's exactly why",
+  "It's like being a goalkeeper — you have to commit fully and",
+  "This is basically a red card situation where",
+  "A good midfielder controls the tempo of the game and that's what I do with",
+
+  // Crypto / Finance / Day Trading
+  "I follow all of the finance stuff and",
+  "As a day trader slash athlete slash coach",
+  "The thing about crypto is",
+  "What the average person doesn't understand about the markets is",
+  "My portfolio, and I won't get into specifics, is",
+  "When the market dips that's actually when",
+  "As someone who reads financial charts daily",
+  "The blockchain is essentially",
+  "When you understand options trading like I do",
+  "The thing about generational wealth is",
+  "As someone who makes six figures",
+  "My investment strategy involves",
+  "When Bitcoin hit its all-time high I was",
+  "The yield curve inversion is basically",
+  "I've been telling people about decentralized finance since",
+  "When you look at the candlestick patterns on the S&P",
+  "My NFT strategy is",
+  "The whole DeFi space is",
+
+  // Safehouse / Lifestyle
+  "My five-year plan involves",
+  "The safehouse in New Zealand is really about",
+  "Dubai is actually",
+  "Being a nomad at heart means",
+  "The abs situation on my Hinge profile is",
+  "What Ashley doesn't understand is",
+  "What the cameras don't show is",
+  "Ages are honestly",
+  "The water bottle situation was actually",
+  "I'm not just a pretty face, I'm also",
+  "My name change was really about",
+  "The thing about emotional connections is",
+  "When you've lived the life I've lived",
+  "My trust fund in the Cayman Islands is",
+  "The international real estate portfolio is",
+  "Being a fisherman and a casino dealer taught me",
+];
+
+const MIDDLES = [
+  // Soccer analogies
+  "a microcosm of a much larger systemic issue that most people aren't even equipped to understand",
+  "not even good when you really break it down at a fundamental level, like Beckham honestly",
+  "basically like getting a yellow card in the 89th minute — you have to be strategic about it",
+  "the equivalent of parking the bus in a Champions League semifinal — it's a defensive play but it works",
+  "like when a team plays a high press but doesn't have the stamina for it — unsustainable",
+  "similar to how Messi reads the game — you have to see the pass before it happens",
+  "the same thing as when a manager gets sacked mid-season — sometimes you need a change of system",
+
+  // Crypto / Finance talk
+  "a direct reflection of the kind of high-level strategic thinking that I bring to my portfolio and my life",
+  "really about establishing generational wealth through multiple international trust structures and DeFi protocols",
+  "like when Bitcoin dropped to 16k and everyone panicked but real traders saw the opportunity",
+  "basically what happens when you don't diversify your holdings across crypto, equities, and international real estate",
+  "the financial equivalent of dollar-cost averaging into a volatile asset — you have to trust the process",
+  "proof that I understand market dynamics at a level that most retail investors simply cannot comprehend",
+  "essentially an arbitrage opportunity that only someone who follows all of the finance stuff would recognize",
+  "the kind of thing where you have to read the candlestick charts and the emotional charts simultaneously",
+  "a hedge against emotional inflation — you need a diversified portfolio of feelings AND assets",
+
+  // Classic Alex delusion
+  "something that requires a certain level of emotional intelligence that frankly not everyone possesses",
+  "basically a safehouse for my emotional well-being and my future family's security",
+  "the kind of thing where you either get it or you don't and most people simply don't",
+  "a symptom of the actual issue which is that people can't handle authenticity at this level",
+  "the result of years of discipline and sacrifice that the average person could never comprehend",
+  "a weirdo, and I mean that in the most observational, non-judgmental way possible",
+  "new to me in the sense that the traditional framework for measuring things doesn't really apply to my situation",
+  "something I've been working on since my days as a professional athlete and fisherman and casino dealer",
+  "honestly just a chapter in my larger story of personal evolution and brand development",
+  "the kind of connection that transcends the physical which is ironic because I also definitely have abs",
+  "proof that I'm operating on a completely different wavelength than most people in this experiment",
+  "part of a much bigger vision that involves multiple passports and a trust fund in Dubai",
+  "not something I can explain in a sound bite because my life is inherently complex and multi-layered",
+  "evidence of my commitment to being a well-rounded individual with international real estate holdings",
+  "a deeply strategic move that aligns with my personal brand and five-year safehouse plan",
+  "the kind of raw vulnerability that only a former Division I athlete turned day trader can truly deliver",
+];
+
+const CLOSERS = [
+  // Soccer closers
+  "and that's just the reality of operating at this level.",
+  "and honestly David Beckham couldn't even do that.",
+  "and I say that as someone who was drafted by Minnesota United.",
+  "and honestly, Tim Howard should take notes.",
+  "which is essentially a hat trick of personal growth.",
+  "and in soccer terms, that's a clean sheet.",
+  "and that's what separates the Premier League mindset from the MLS mindset.",
+  "which is basically a bicycle kick of emotional intelligence.",
+  "and Messi would respect that kind of commitment.",
+  "and you don't get that kind of vision from riding the bench — which I also did.",
+
+  // Crypto / Finance closers
+  "and that's what the average retail investor will never understand.",
+  "which is why my portfolio is hedged against exactly this kind of emotional volatility.",
+  "and I say that as someone who follows all of the finance stuff.",
+  "and that's the kind of alpha that you can't just learn from YouTube trading courses.",
+  "which is why I'm bullish on my own five-year plan.",
+  "and when crypto moons again, everyone will see I was right about... all of it.",
+  "and honestly that's more valuable than any NFT, and I follow NFTs.",
+  "and the market will correct itself just like this relationship will correct itself.",
+  "which is what I call a 10x opportunity in the love economy.",
+  "and my day trading profits will fund the safehouses, it's all connected.",
+
+  // Classic Alex closers
+  "which is why I need a safehouse in Queenstown.",
+  "but people aren't ready for that conversation.",
+  "which is why ages are genuinely new to me.",
+  "and that's what makes me different from every other guy in these pods.",
+  "but the water bottle was a microcosm of ALL of that.",
+  "and I think Ashley's dad would actually respect that if he really understood my five-year plan.",
+  "which is exactly why I changed my name, fundamentally.",
+  "so when you think about it, the abs on my Hinge profile are actually the least interesting thing about me.",
+  "and I'm not just saying that because I make six figures.",
+  "which is a symptom of the actual issue.",
+  "and that's the kind of emotional depth you just can't fake, unlike my Hinge profile allegedly.",
+  "but I guess some people just aren't built for this kind of transparency.",
+  "and when I'm sitting in my New Zealand safehouse in five years, it'll all make sense.",
+  "which is why I describe myself as a nomad-athlete-trader-coach-fisherman.",
+  "and in America there's a lot of stuff going on at all times so you have to think bigger.",
+  "but at the end of the day the emotional connection is what matters, also I definitely have abs.",
+];
+
+const CONNECTOR_PHRASES = [
+  "And furthermore,",
+  "On top of that,",
+  "Which brings me to my next point —",
+  "And this is where it gets interesting —",
+  "People also don't realize that",
+  "But here's the other side of it:",
+  "And I think what's really telling is",
+  "Now, on a completely different note,",
+  "And look, I'll be transparent about this:",
+  "This also ties back to the fact that",
+  "And it's like in soccer when you switch flanks —",
+  "From a portfolio standpoint,",
+  "And if you look at the charts,",
+  "Think of it like a transfer window —",
+  "And as any day trader will tell you,",
+];
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function pickRandomN(arr, n) {
+  const shuffled = [...arr].sort(() => 0.5 - Math.random());
+  return shuffled.slice(0, n);
+}
+
+function addFillers(text, level) {
+  const fillerCounts = { mild: 1, medium: 2, unhinged: 4, maximum: 6 };
+  const count = fillerCounts[level] || 2;
+  const fillers = pickRandomN(FILLERS, count);
+
+  const words = text.split(' ');
+  for (let i = 0; i < count; i++) {
+    const pos = Math.floor(Math.random() * (words.length - 2)) + 1;
+    words.splice(pos, 0, `<span class="filler">${fillers[i]}</span>`);
+  }
+  return words.join(' ');
+}
+
+function generateSentence(level) {
+  const opener = pickRandom(OPENERS);
+  const middle = pickRandom(MIDDLES);
+  const closer = pickRandom(CLOSERS);
+
+  let sentence = `${opener} ${middle}, ${closer}`;
+  sentence = addFillers(sentence, level);
+  return sentence;
+}
+
+function generateParagraph(level) {
+  const sentenceCount = level === 'mild' ? 2 : level === 'medium' ? 3 : level === 'unhinged' ? 4 : 5;
+  const sentences = [];
+
+  for (let i = 0; i < sentenceCount; i++) {
+    if (i > 0 && Math.random() > 0.5) {
+      sentences.push(pickRandom(CONNECTOR_PHRASES));
+    }
+    sentences.push(generateSentence(level));
+  }
+
+  return sentences.join(' ');
+}
+
+function highlightKeyPhrases(text) {
+  const phrases = [
+    'safehouse', 'microcosm', 'five-year plan', 'not even good', 'not even that good',
+    'weirdo', 'ages are', 'six figures', 'symptom of the actual issue',
+    'David Beckham', 'Tim Howard', 'New Zealand', 'Dubai', 'Beckham',
+    'Minnesota United', 'Wake Forest', 'abs', 'Hinge profile',
+    'nomad', 'drafted', 'emotional connection', 'water bottle',
+    'Queenstown', 'generational wealth', 'name change',
+    'crypto', 'Bitcoin', 'blockchain', 'DeFi', 'NFT', 'portfolio',
+    'day trad', 'the markets', 'finance stuff', 'candlestick',
+    'all of it', 'yield curve', 'diversif', 'retail investor',
+    'soccer', 'Premier League', 'Champions League', 'MLS',
+    'hat trick', 'clean sheet', 'formation', 'bicycle kick',
+    'Messi', 'Ronaldo', 'offside', 'red card', 'yellow card',
+    'striker', 'goalkeeper', 'midfielder', 'bench',
+    'casino dealer', 'fisherman', 'trust fund', 'Cayman Islands',
+    'multiple passports'
+  ];
+
+  phrases.forEach(phrase => {
+    const regex = new RegExp(`(${phrase})`, 'gi');
+    text = text.replace(regex, '<span class="highlight">$1</span>');
+  });
+
+  return text;
+}
+
+function generate() {
+  const count = parseInt(document.getElementById('paragraphCount').value);
+  const level = document.getElementById('delusionLevel').value;
+  const outputEl = document.getElementById('output-text');
+
+  const paragraphs = [];
+  for (let i = 0; i < count; i++) {
+    let p = generateParagraph(level);
+    p = highlightKeyPhrases(p);
+    paragraphs.push(`<p style="animation-delay: ${i * 0.08}s">${p}</p>`);
+  }
+
+  outputEl.innerHTML = paragraphs.join('');
+}
+
+// Event listeners
+document.getElementById('generateBtn').addEventListener('click', generate);
+
+document.getElementById('paragraphCount').addEventListener('input', (e) => {
+  document.getElementById('rangeDisplay').textContent = e.target.value;
+});
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const text = document.getElementById('output-text').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy Text';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+});
+
+// Generate on load
+generate();
+</script>
+
+</body>
+</html>
